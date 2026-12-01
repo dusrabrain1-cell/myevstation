@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 declare global {
   interface Window {
@@ -13,6 +14,22 @@ declare global {
 const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-GE6NE2HN2P";
 
 export default function GoogleAnalytics() {
+  const pathname = usePathname();
+
+  // Send sanitized page views from Next.js routes only (never query strings).
+  useEffect(() => {
+    if (!measurementId || !pathname) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function (...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
+    window.gtag("event", "page_view", {
+      page_location: `${window.location.origin}${pathname}`,
+      page_path: pathname,
+      page_title: document.title,
+    });
+  }, [pathname]);
+
   useEffect(() => {
     if (!measurementId) return;
 
@@ -100,7 +117,7 @@ export default function GoogleAnalytics() {
           window.dataLayer = window.dataLayer || [];
           window.gtag = function(){window.dataLayer.push(arguments);};
           window.gtag('js', new Date());
-          window.gtag('config', '${measurementId}', { anonymize_ip: true });
+          window.gtag('config', '${measurementId}', { anonymize_ip: true, send_page_view: false });
         `}
       </Script>
     </>
