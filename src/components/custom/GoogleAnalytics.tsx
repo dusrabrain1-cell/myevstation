@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 declare global {
   interface Window {
@@ -13,6 +14,22 @@ declare global {
 const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-GE6NE2HN2P";
 
 export default function GoogleAnalytics() {
+  const pathname = usePathname();
+
+  // Send sanitized page views from Next.js routes only (never query strings).
+  useEffect(() => {
+    if (!measurementId || !pathname) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function (...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
+    window.gtag("event", "page_view", {
+      page_location: `${window.location.origin}${pathname}`,
+      page_path: pathname,
+      page_title: document.title,
+    });
+  }, [pathname]);
+
   useEffect(() => {
     if (!measurementId) return;
 
@@ -24,24 +41,41 @@ export default function GoogleAnalytics() {
 
       const href = link.href;
       const linkText = link.textContent?.trim().slice(0, 100) || "Contact link";
-      const eventParams = {
-        link_url: href,
-        link_text: linkText,
-        page_location: window.location.href,
-        page_path: `${window.location.pathname}${window.location.search}`,
-        page_title: document.title,
-      };
 
       let contactMethod: "whatsapp" | "phone" | "email" | null = null;
 
       if (href.startsWith("https://wa.me/") || href.startsWith("https://api.whatsapp.com/")) {
         contactMethod = "whatsapp";
-        window.gtag?.("event", "whatsapp_click", eventParams);
       } else if (href.startsWith("tel:")) {
         contactMethod = "phone";
-        window.gtag?.("event", "phone_click", eventParams);
       } else if (href.startsWith("mailto:")) {
         contactMethod = "email";
+      }
+
+      // Never send WhatsApp message query strings, phone numbers, or email addresses to analytics.
+      const safeLinkUrl = contactMethod === "whatsapp"
+        ? (() => {
+            const url = new URL(href);
+            return `${url.origin}${url.pathname}`;
+          })()
+        : contactMethod === "phone"
+          ? "tel:"
+          : contactMethod === "email"
+            ? "mailto:"
+            : href;
+      const eventParams = {
+        link_url: safeLinkUrl,
+        link_text: linkText,
+        page_location: `${window.location.origin}${window.location.pathname}`,
+        page_path: window.location.pathname,
+        page_title: document.title,
+      };
+
+      if (contactMethod === "whatsapp") {
+        window.gtag?.("event", "whatsapp_click", eventParams);
+      } else if (contactMethod === "phone") {
+        window.gtag?.("event", "phone_click", eventParams);
+      } else if (contactMethod === "email") {
         window.gtag?.("event", "email_click", eventParams);
       }
 
@@ -56,8 +90,8 @@ export default function GoogleAnalytics() {
     const trackFormSuccess = () => {
       window.gtag?.("event", "generate_lead", {
         method: "website_contact_form",
-        page_location: window.location.href,
-        page_path: `${window.location.pathname}${window.location.search}`,
+        page_location: `${window.location.origin}${window.location.pathname}`,
+        page_path: window.location.pathname,
         page_title: document.title,
       });
     };
@@ -83,7 +117,7 @@ export default function GoogleAnalytics() {
           window.dataLayer = window.dataLayer || [];
           window.gtag = function(){window.dataLayer.push(arguments);};
           window.gtag('js', new Date());
-          window.gtag('config', '${measurementId}', { anonymize_ip: true });
+          window.gtag('config', '${measurementId}', { anonymize_ip: true, send_page_view: false });
         `}
       </Script>
     </>
