@@ -36,7 +36,9 @@ export function ContactForm({
     setOpening(true);
     // Preserve attribution from links such as /contact?source=franchise-guide.
     const querySource = new URLSearchParams(window.location.search).get("source");
-    const leadSource = querySource || source || values.source || "website_contact_form";
+    const rawLeadSource = querySource || source || values.source || "website_contact_form";
+    // Only retain safe attribution slugs; do not pass arbitrary query values to analytics.
+    const leadSource = /^[a-zA-Z0-9_-]{1,80}$/.test(rawLeadSource) ? rawLeadSource : "website_contact_form";
     const message = [
       "Hello MyEVStation, I would like to enquire about EV charging.",
       "",
@@ -46,7 +48,7 @@ export function ContactForm({
       leadSource ? `Enquiry source: ${leadSource}` : null,
       "",
       `Message: ${values.message}`,
-    ].filter(Boolean).join("\\n");
+    ].filter(Boolean).join("\n");
 
     const whatsappUrl = whatsappHref(message);
     let fallbackTimer: number | undefined;
@@ -68,8 +70,8 @@ export function ContactForm({
       contact_source: leadSource,
       lead_method: "whatsapp_form",
       lead_source: leadSource,
-      page_location: window.location.href,
-      page_path: `${window.location.pathname}${window.location.search}`,
+      page_location: `${window.location.origin}${window.location.pathname}`,
+      page_path: window.location.pathname,
       page_title: document.title,
     };
 
