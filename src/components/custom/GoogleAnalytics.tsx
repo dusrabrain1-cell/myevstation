@@ -69,6 +69,8 @@ export default function GoogleAnalytics() {
         page_location: `${window.location.origin}${window.location.pathname}`,
         page_path: window.location.pathname,
         page_title: document.title,
+        cta_name: link.dataset.ctaName || linkText,
+        cta_location: link.dataset.ctaLocation || "unspecified",
       };
 
       if (contactMethod === "whatsapp") {
