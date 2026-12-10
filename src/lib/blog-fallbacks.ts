@@ -549,8 +549,8 @@ export const blogSeven = {
   categories: ["Franchise", "Partnerships", "EV Business"],
   publishedAt: "2026-10-20T00:00:00.000Z",
   seo: {
-    metaTitle: "EV Charging Franchise in India: Cost & Apply | MyEVStation",
-    metaDescription: "Compare EV charging station franchise and operator models in India. Understand investment components, site eligibility, revenue sharing, operating costs and application steps before requesting a proposal.",
+    metaTitle: "EV Charging Station Franchise Cost in India | MyEVStation",
+    metaDescription: "Explore EV charging station franchise costs in India. Compare franchise, dealership and operator models, site requirements, revenue sharing and application checks before investing.",
   },
   body: [
     paragraph("If you are looking for an EV charging station franchise in India, first establish whether the provider is offering a genuine franchise, an equipment dealership, a site-hosting arrangement or an operator partnership. These models have different costs, responsibilities and commercial rights. Compare the written offer—not just the franchise label—before deciding."),
