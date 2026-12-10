@@ -17,27 +17,33 @@ export default function CalculatorClient() {
   const [sellingRate, setSellingRate] = useState(18);
   const [energyCost, setEnergyCost] = useState(15.5);
   const [cmsRate, setCmsRate] = useState(15);
+  const [cmsPlan, setCmsPlan] = useState("standard");
   const money = (v: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number.isFinite(v) ? v : 0);
 
   const packageData = packagePlan === "growth"
     ? { label: "Growth Node", investment: 500000, chargers: 4, guns: 8, fixedCosts: 9000 }
     : { label: "Starter Node", investment: 375000, chargers: 3, guns: 6, fixedCosts: 8000 };
   const chargerOptions = [
-    { id: "socket", group: "2W / 3W", label: "Basic 3.3 kW charging socket", price: 5250, kw: 3.3, maintenance: 1599 },
-    { id: "connected", group: "2W / 3W", label: "Connected 3.3 kW charger (4G)", price: 7875, kw: 3.3, maintenance: 1599 },
-    { id: "dc3", group: "2W / 3W", label: "3 kW DC fast charger — dual connector", price: 91350, kw: 3, maintenance: 16999 },
-    { id: "dc6", group: "2W / 3W", label: "6 kW DC fast charger — single connector", price: 147000, kw: 6, maintenance: 16999 },
-    { id: "dc12", group: "2W / 3W", label: "12 kW DC fast charger — single connector", price: 189000, kw: 12, maintenance: 16999 },
-    { id: "ac74", group: "Cars — AC", label: "7.4 kW AC charger", price: 26250, kw: 7.4, maintenance: 2999 },
-    { id: "ac11", group: "Cars — AC", label: "11 kW AC charger", price: 36750, kw: 11, maintenance: 4999 },
-    { id: "ac22", group: "Cars — AC", label: "22 kW AC charger — single gun (11 kW Type 2; confirm rated output)", price: 36750, kw: 22, maintenance: 4999 },
-    { id: "fleet30", group: "Cars / fleets — DC", label: "30 kW DC charger — single connector", price: 346500, kw: 30, maintenance: 16999 },
-    { id: "fleet60", group: "Cars / fleets — DC", label: "60 kW DC charger — dual connector", price: 640500, kw: 60, maintenance: 28999 },
-    { id: "fleet120", group: "Cars / fleets — DC", label: "120 kW DC charger — dual connector", price: 850500, kw: 120, maintenance: 52999 },
-    { id: "fleet180", group: "Cars / fleets — DC", label: "180 kW DC charger — dual connector", price: 1260000, kw: 180, maintenance: 68000 },
-    { id: "fleet240", group: "Cars / fleets — DC", label: "240 kW DC charger — dual connector", price: 1470000, kw: 240, maintenance: 84999 }
+    { id: "socket-lite", group: "2W / 3W", label: "Lite 3.3 kW domestic socket", price: 4999, kw: 3.3, cmsAnnualSubscription: 4250 },
+    { id: "socket-pro", group: "2W / 3W", label: "Pro 3.3 kW domestic socket (without 4G)", price: 5499, kw: 3.3, cmsAnnualSubscription: 4250 },
+    { id: "socket-pro-4g", group: "2W / 3W", label: "Pro 3.3 kW domestic socket (with 4G)", price: 7499, kw: 3.3, cmsAnnualSubscription: 4250 },
+    { id: "dc3-single", group: "2W / 3W — DC", label: "3 kW Blaze DC — single gun, Type 6 / Type 7", price: 75999, kw: 3, cmsAnnualSubscription: 20000 },
+    { id: "dc3-dual", group: "2W / 3W — DC", label: "3 kW Blaze DC — dual gun, Type 6 / Type 7", price: 86999, kw: 3, cmsAnnualSubscription: 20000 },
+    { id: "dc6", group: "2W / 3W — DC", label: "6 kW Blaze DC — single gun, Type 6 / Type 7", price: 139999, kw: 6, cmsAnnualSubscription: 20000 },
+    { id: "dc10", group: "2W / 3W — DC", label: "10 kW Blaze DC — single gun, Type 6 / Type 7", price: 179999, kw: 10, cmsAnnualSubscription: 20000 },
+    { id: "ac74", group: "Cars — AC", label: "7.4 kW AC — without 4G", price: 24999, kw: 7.4, cmsAnnualSubscription: 12500 },
+    { id: "ac74-4g", group: "Cars — AC", label: "7.4 kW AC — with 4G", price: 26999, kw: 7.4, cmsAnnualSubscription: 12500 },
+    { id: "ac11", group: "Cars — AC", label: "11 kW AC — without 4G", price: 34999, kw: 11, cmsAnnualSubscription: 12500 },
+    { id: "ac11-4g", group: "Cars — AC", label: "11 kW AC — with 4G", price: 36999, kw: 11, cmsAnnualSubscription: 12500 },
+    { id: "ac22", group: "Cars — AC", label: "22 kW AC — single 11 kW Type 2 gun, without 4G", price: 34999, kw: 22, cmsAnnualSubscription: 12500 },
+    { id: "ac22-4g", group: "Cars — AC", label: "22 kW AC — single 11 kW Type 2 gun, with 4G", price: 36999, kw: 22, cmsAnnualSubscription: 12500 },
+    { id: "fleet30", group: "Cars / fleets — DC", label: "30 kW DC — single gun", price: 369999, kw: 30, cmsAnnualSubscription: 20000 },
+    { id: "fleet60", group: "Cars / fleets — DC", label: "60 kW DC — dual guns", price: 639999, kw: 60, cmsAnnualSubscription: 20000 },
+    { id: "fleet120", group: "Cars / fleets — DC", label: "120 kW DC — dual guns, true dynamic load sharing", price: 889999, kw: 120, cmsAnnualSubscription: 20000 },
+    { id: "fleet180", group: "Cars / fleets — DC", label: "180 kW DC — dual guns, true dynamic load sharing", price: 1249999, kw: 180, cmsAnnualSubscription: 20000 },
+    { id: "fleet240", group: "Cars / fleets — DC", label: "240 kW DC — dual guns, true dynamic load sharing", price: 1399999, kw: 240, cmsAnnualSubscription: 20000 }
   ];
-  const selectedCharger = chargerOptions.find((item) => item.id === charger) ?? chargerOptions[8];
+  const selectedCharger = chargerOptions.find((item) => item.id === charger) ?? chargerOptions.find((item) => item.id === "fleet30")!;
   const estimate = useMemo(() => {
     if (land === "without") {
       const sessions = packageData.guns * cyclesPerGunDay * 30;
@@ -52,12 +58,14 @@ export default function CalculatorClient() {
     const energy = sessions * kwhPerSession;
     const gross = energy * sellingRate;
     const powerCost = energy * energyCost;
-    const fees = gross * (cmsRate / 100);
-    const maintenance = selectedCharger.maintenance * chargerCount / 12;
+    const fees = cmsPlan === "enterprise"
+      ? gross * 0.025 + (selectedCharger.cmsAnnualSubscription / 12)
+      : gross * (cmsRate / 100);
+    const maintenance = 0;
     const net = gross - powerCost - fees - maintenance;
     const investment = selectedCharger.price == null ? null : selectedCharger.price * chargerCount;
-    return { investment, chargers: chargerCount, guns: chargerCount, sessions, energy, gross, powerCost, fees, maintenance, net, annual: net * 12, payback: investment != null && net > 0 ? investment / net : null, pricePending: selectedCharger.price == null, basis: "Land/site-owner estimate: charger hardware price is supplier-confirmed only where a price is shown; user-adjustable sessions, kWh/session, tariff and energy cost, 15% CMS fee by default, and annual maintenance divided monthly. Installation, civil work, electrical upgrades, rent, taxes beyond quoted price and financing are excluded." };
-  }, [land, packagePlan, packageData.investment, packageData.chargers, packageData.guns, packageData.fixedCosts, cyclesPerGunDay, customSessionsPerDay, chargerCount, kwhPerSession, sellingRate, energyCost, cmsRate, selectedCharger]);
+    return { investment, chargers: chargerCount, guns: chargerCount, sessions, energy, gross, powerCost, fees, maintenance, net, annual: net * 12, payback: investment != null && net > 0 ? investment / net : null, pricePending: selectedCharger.price == null, basis: `Land/site-owner estimate: charger hardware MRP includes 5% GST; user-adjustable sessions, kWh/session, tariff and energy cost; ${cmsPlan === "enterprise" ? "Enterprise CMS annual subscription plus 2.5% per transaction" : `${cmsRate}% standard CMS transaction fee`}. AMC/CMC is excluded because its separate rate sheet was not supplied. Installation, civil work, electrical upgrades, rent and financing are excluded.` };
+  }, [land, packagePlan, packageData.investment, packageData.chargers, packageData.guns, packageData.fixedCosts, cyclesPerGunDay, customSessionsPerDay, chargerCount, kwhPerSession, sellingRate, energyCost, cmsRate, cmsPlan, selectedCharger]);
 
   return (
     <main className="min-h-screen bg-white text-[#17212b]">
@@ -82,7 +90,7 @@ export default function CalculatorClient() {
               </div>
               <div className="mt-6 rounded-xl bg-white p-4"><div className="flex items-center justify-between gap-3"><label htmlFor="cycles" className="text-sm font-bold text-[#34463a]">Average cycles per gun per day</label><b className="text-lg text-[#0b5a42]">{cyclesPerGunDay}</b></div><input id="cycles" type="range" min="0" max="8" step="1" value={cyclesPerGunDay} onChange={e=>setCyclesPerGunDay(Number(e.target.value))} className="mt-3 w-full accent-[#0b7652]"/><div className="mt-1 flex justify-between text-xs text-[#8a958c]"><span>0 · no use</span><span>8 · term-sheet assumption</span></div><p className="mt-3 text-xs leading-5 text-[#768178]">The source package forecast assumes 8 cycles per gun per day, 4.8 kWh per cycle and 30 operating days.</p></div>
             </> : <>
-              <div className="mb-6"><p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#d96a1b]">{land==="society"?"Society / RWA charging model":"Land / site-owner model"}</p><h3 className="mt-1 text-2xl font-black text-[#172d21]">{land==="society"?"Plan your society charging setup":"Choose your charging hardware"}</h3><p className="mt-2 text-sm leading-6 text-[#68746b]">{land==="society"?"Estimate one resident charger or scale to shared parking, visitor charging and a larger society charging zone. Select hardware and quantity below.":"Hardware prices are indicative and taken from the supplied charger quotation, including 5% GST where stated. The 22 kW AC charger price and specification require supplier confirmation, so its equipment investment and payback are not estimated until a confirmed price is available. Add site works after a survey."}</p></div>
+              <div className="mb-6"><p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#d96a1b]">{land==="society"?"Society / RWA charging model":"Land / site-owner model"}</p><h3 className="mt-1 text-2xl font-black text-[#172d21]">{land==="society"?"Plan your society charging setup":"Choose your charging hardware"}</h3><p className="mt-2 text-sm leading-6 text-[#68746b]">{land==="society"?"Estimate one resident charger or scale to shared parking, visitor charging and a larger society charging zone. Select hardware and quantity below.":"Hardware MRPs are from the latest supplier rate card and include 5% GST. The listed 22 kW AC unit has a single 11 kW Type 2 gun; confirm effective output and vehicle compatibility with the supplier. AMC/CMC is not included because its separate rate sheet was not supplied. Add site works after a survey."}</p></div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block text-sm font-bold text-[#34463a]">{land==="society"?"Society vehicle / charger type":"Vehicle / charger option"}<select value={charger} onChange={e=>setCharger(e.target.value)} className="mt-2 w-full rounded-xl border border-[#dbe3db] bg-white p-3 font-medium">{chargerOptions.map(x=><option key={x.id} value={x.id}>{x.group} — {x.label} ({x.price == null ? "price pending" : money(x.price)})</option>)}</select></label>
                 <label className="block text-sm font-bold text-[#34463a]">{land==="society"?"Number of resident / shared chargers":"Number of chargers"}<input type="number" min="1" max="50" value={chargerCount} onChange={e=>setChargerCount(Math.max(1,Math.min(50,Number(e.target.value)||1)))} className="mt-2 w-full rounded-xl border border-[#dbe3db] bg-white p-3 font-medium"/><span className="mt-1 block text-xs font-normal text-[#768178]">Start with 1 charger or model up to 50 units.</span></label>
@@ -92,7 +100,16 @@ export default function CalculatorClient() {
                 <label className="block text-sm font-bold text-[#34463a]">Average energy per session <span className="font-normal text-[#7b877d]">({kwhPerSession} kWh)</span><input type="range" min="1" max="60" step="0.5" value={kwhPerSession} onChange={e=>setKwhPerSession(Number(e.target.value))} className="mt-3 w-full accent-[#0b7652]"/></label>
                 <label className="block text-sm font-bold text-[#34463a]">Driver tariff per kWh<input type="number" min="1" max="100" step="0.5" value={sellingRate} onChange={e=>setSellingRate(Math.max(1,Math.min(100,Number(e.target.value)||1)))} className="mt-2 w-full rounded-xl border border-[#dbe3db] bg-white p-3 font-medium"/></label>
                 <label className="block text-sm font-bold text-[#34463a]">Energy cost per kWh<input type="number" min="0" max="100" step="0.5" value={energyCost} onChange={e=>setEnergyCost(Math.max(0,Math.min(100,Number(e.target.value)||0)))} className="mt-2 w-full rounded-xl border border-[#dbe3db] bg-white p-3 font-medium"/></label>
-                <label className="block text-sm font-bold text-[#34463a] sm:col-span-2">Charging-management fee (%) <span className="font-normal text-[#7b877d]">— quotation lists 15%</span><input type="range" min="0" max="25" step="1" value={cmsRate} onChange={e=>setCmsRate(Number(e.target.value))} className="mt-3 w-full accent-[#0b7652]"/><span className="mt-1 block text-xs text-[#768178]">{cmsRate}% of gross billing</span></label>
+                <label className="block text-sm font-bold text-[#34463a] sm:col-span-2">CMS pricing plan
+                  <select value={cmsPlan} onChange={e=>setCmsPlan(e.target.value)} className="mt-2 w-full rounded-xl border border-[#dbe3db] bg-white p-3 font-medium">
+                    <option value="standard">Standard CMS — 15% per transaction</option>
+                    <option value="enterprise">Enterprise CMS — annual subscription + 2.5% per transaction</option>
+                  </select>
+                  {cmsPlan === "standard" ? <>
+                    <input type="range" min="0" max="25" step="1" value={cmsRate} onChange={e=>setCmsRate(Number(e.target.value))} className="mt-3 w-full accent-[#0b7652]"/>
+                    <span className="mt-1 block text-xs text-[#768178]">{cmsRate}% of gross billing (supplier standard rate is 15%)</span>
+                  </> : <span className="mt-1 block text-xs text-[#768178]">Annual subscription: {money(selectedCharger.cmsAnnualSubscription)} + 2.5% of gross billing per transaction.</span>}
+                </label>
               </div>
             </>}
             <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
@@ -105,7 +122,7 @@ export default function CalculatorClient() {
             </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-[#e4e9e2] bg-white p-4"><span className="text-xs font-semibold text-[#778279]">Simple equipment payback</span><b className="mt-2 block text-xl font-extrabold text-[#142f24]">{estimate.investment == null ? "Awaiting price" : estimate.payback===null?"Not reached at these assumptions":`${estimate.payback.toFixed(1)} months`}</b><span className="mt-1 block text-[10px] leading-4 text-[#7c877e]">Simple estimate only: equipment investment divided by this monthly operating balance. It is not a guaranteed payback and excludes financing, taxes, installation, civil/electrical works, rent and other unlisted costs.</span></div>
-              <div className="rounded-xl border border-[#e4e9e2] bg-white p-4"><span className="text-xs font-semibold text-[#778279]">Other monthly costs included</span><b className="mt-2 block text-xl font-extrabold text-[#142f24]">{money(estimate.maintenance + estimate.fees)}</b><span className="mt-1 block text-[10px] leading-4 text-[#7c877e]">{land==="without"?"Package fixed costs include telemetry, insurance and central maintenance pool.":"CMS fee plus maintenance provision based on supplied annual maintenance figures."}</span></div>
+              <div className="rounded-xl border border-[#e4e9e2] bg-white p-4"><span className="text-xs font-semibold text-[#778279]">{land==="without"?"Package fixed costs / month":"CMS charges / month"}</span><b className="mt-2 block text-xl font-extrabold text-[#142f24]">{money(estimate.maintenance + estimate.fees)}</b><span className="mt-1 block text-[10px] leading-4 text-[#7c877e]">{land==="without"?"Package fixed costs include telemetry, insurance and central maintenance pool.":"Selected CMS plan only; annual AMC/CMC is excluded pending the separate supplier schedule."}</span></div>
             </div>
             <p className="mt-4 text-xs leading-5 text-[#7c877e]">{estimate.basis} {land!=="without"?(land==="society"?"Society estimate covers selected charger hardware and adjustable charging assumptions only. Wiring, metering, load upgrades, civil work, RWA permissions, installation and any common-area charges require a site survey.":"Hardware prices are indicative quoted prices, not turnkey station costs."):"The package term sheet assumes high utilisation (8 cycles per gun daily); reduce the slider to explore lower demand. All site terms and settlement deductions must be confirmed in writing."}</p>
             <div className="mt-5 flex flex-wrap gap-3"><a href={whatsappHref("Hello MyEVStation, I would like to enquire about EV charging station opportunities from the calculator.")} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#e87522] px-5 py-3.5 text-sm font-extrabold text-white">Discuss this estimate <ArrowRight size={16}/></a><a href={whatsappHref("Hello MyEVStation, please share no-land EV station packages and pricing.")} className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#0b5a42]/20 bg-white px-5 py-3.5 text-sm font-bold text-[#0b5a42]">Compare partner packages</a></div>
