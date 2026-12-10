@@ -51,7 +51,7 @@ export default function GreaterNoidaSocietiesPage() {
             <h1 className="mt-4 text-4xl font-black leading-tight sm:text-6xl">EV CHARGING STATIONS FOR GREATER NOIDA SOCIETIES &amp; RWAs.</h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-white/85">Planning EV charging in an apartment complex? MyEVStation helps your RWA or society management compare resident parking chargers, shared visitor charging and suitable options for electric two-wheelers, three-wheelers and cars—starting with a site and electrical-readiness assessment.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href={whatsapp} className="inline-flex items-center gap-2 rounded-xl bg-[#e87522] px-6 py-4 font-extrabold text-white">Request a society assessment <ArrowRight size={17} /></a>
+              <a href={whatsapp} data-cta-name="society_assessment_hero" data-cta-location="greater_noida_societies" className="inline-flex items-center gap-2 rounded-xl bg-[#e87522] px-6 py-4 font-extrabold text-white">Request a society assessment <ArrowRight size={17} /></a>
               <Link href="/society" className="inline-flex items-center gap-2 rounded-xl border border-white/35 px-6 py-4 font-bold text-white">Compare charger options <ArrowRight size={17} /></Link>
             </div>
             <p className="mt-4 text-sm text-white/70">No blanket ROI promise: final recommendations depend on site survey, load, installation scope and actual usage.</p>
@@ -140,7 +140,7 @@ export default function GreaterNoidaSocietiesPage() {
           <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#c7e7d0]">For Greater Noida RWAs and facility managers</p>
           <h2 className="mt-3 text-3xl font-black sm:text-4xl">Discuss EV charging for your society</h2>
           <p className="mt-4 leading-7 text-white/80">Send your society name or sector, approximate number of parking spaces, EV types and whether charging is for residents or visitors. We can use that information to start a feasibility discussion.</p>
-          <a href={whatsapp} className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#e87522] px-6 py-4 font-extrabold text-white">Start on WhatsApp <ArrowRight size={17} /></a>
+          <a href={whatsapp} data-cta-name="society_assessment_footer" data-cta-location="greater_noida_societies" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#e87522] px-6 py-4 font-extrabold text-white">Start on WhatsApp <ArrowRight size={17} /></a>
           <p className="mt-4 text-sm text-white/65">MyEVStation · India · Society feasibility is subject to site review.</p>
         </div>
       </section>
