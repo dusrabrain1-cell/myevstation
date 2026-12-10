@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { fitMetaDescription, fitMetaTitle } from "@/lib/seo-metadata";
 import { pageSocialMetadata } from "@/lib/page-social-metadata";
 import SeoBreadcrumbJsonLd from "@/components/custom/SeoBreadcrumbJsonLd";
+import ChargerQuotation from "@/components/custom/ChargerQuotation";
 import { whatsappHref } from "@/lib/constants";
 import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Smartphone, Wrench, Wallet, Zap, FileCheck } from "lucide-react";
 
@@ -72,5 +73,6 @@ export default function WithoutLandPage(){
   
    <section aria-label="Related EV charging guides" className="border-t border-[#e1e8e0] bg-white py-10"><div className="mx-auto max-w-7xl px-5"><h2 className="text-xl font-black text-[#203b2d]">Explore related EV charging options</h2><div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-[#0b5a42]"><a href="/with-land" className="underline-offset-4 hover:underline">EV charging with land</a><a href="/ev-charging-investment-guide" className="underline-offset-4 hover:underline">Investment guide</a><a href="/ev-charging-calculator" className="underline-offset-4 hover:underline">Investment calculator</a><a href="/ex-servicemen" className="underline-offset-4 hover:underline">Ex-servicemen opportunity</a></div></div></section>
 <SeoBreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "EV Charging without Land", path: "/without-land" }]} />
+  <ChargerQuotation audience="land" />
   </main>;
 }
