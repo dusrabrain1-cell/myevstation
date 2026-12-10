@@ -94,9 +94,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const titleOverrides: Record<string, string> = {
     "ev-charging-station-installation-cost-india-ac-vs-dc": "EV Charger Installation Cost: AC vs DC",
     "ev-charging-station-investment-cost-india": "EV Charging Station Investment Cost India",
+    "ev-charging-station-business-model-investment-revenue-roi": "EV Charging Station Business Model: Investment & ROI",
+  };
+  const descriptionOverrides: Record<string, string> = {
+    "ev-charging-station-business-model-investment-revenue-roi": "Compare EV charging station business models in India. Review investment, charging revenue, operating costs and ROI for owners, site hosts, leases and operators.",
   };
   const title = fitMetaTitle(titleOverrides[slug] || article.seo?.metaTitle || article.title);
-  const description = fitMetaDescription(article.seo?.metaDescription || article.excerpt || `Read ${article.title} — practical EV charging station guidance from MyEVStation.`);
+  const description = fitMetaDescription(descriptionOverrides[slug] || article.seo?.metaDescription || article.excerpt || `Read ${article.title} — practical EV charging station guidance from MyEVStation.`);
   const imageSource = article.seo?.ogImage ?? article.coverImage;
   const imageUrl = imageSource?.asset?._ref
     ? urlFor(imageSource).width(1200).height(630).fit("crop").auto("format").url()
@@ -214,6 +218,19 @@ export default async function BlogArticlePage({ params }: PageProps) {
               <p>This article is being prepared. Please check back soon for the complete guide.</p>
             )}
           </div>
+
+          {article.slug === "ev-charging-station-business-model-investment-revenue-roi" && (
+            <aside className="mt-10 flex flex-col gap-4 rounded-2xl border border-[#dce8df] bg-[#f4f8f4] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div>
+                <h2 className="text-lg font-extrabold text-[#173d2e]">Planning an EV charging station investment?</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#53665a]">Use your charger mix, expected sessions and tariff assumptions to build an initial planning estimate. Share your site details for a feasibility discussion; calculator results are not guaranteed returns.</p>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-2">
+                <Link href="/ev-charging-calculator" className="inline-flex items-center justify-center rounded-lg border border-[#0b5a42] px-4 py-3 text-sm font-bold text-[#0b5a42] hover:bg-white">Open calculator</Link>
+                <Link href="/contact" className="inline-flex items-center justify-center rounded-lg bg-[#0b5a42] px-4 py-3 text-sm font-bold text-white hover:bg-[#084b37]">Request site assessment</Link>
+              </div>
+            </aside>
+          )}
 
           {(() => {
             const topic = `${article.title} ${article.slug} ${article.categories?.join(" ") ?? ""}`.toLowerCase();
