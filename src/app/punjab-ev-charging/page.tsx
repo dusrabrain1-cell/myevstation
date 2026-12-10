@@ -8,8 +8,8 @@ import { whatsappHref } from "@/lib/constants";
 import { ArrowRight, MapPin, Building2, CheckCircle2, CarFront, Truck, ClipboardCheck, Store } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: fitMetaTitle("EV Charging Stations in Punjab | Setup & Site Assessment"),
-  description: fitMetaDescription("Planning to set up an EV charging station in Punjab? Explore site opportunities in Amritsar, Ludhiana, Jalandhar, Mohali and more. Discuss site assessment, power feasibility and EV charging business options with MyEVStation."),
+  title: fitMetaTitle("EV Charging Station in Punjab | Setup & Site Assessment"),
+  description: fitMetaDescription("Explore EV charging station setup in Punjab for property owners, businesses, RWAs and fleet operators. Discuss site assessment, power feasibility and investment options across Amritsar, Ludhiana, Jalandhar and Mohali with MyEVStation."),
   alternates: { canonical: "/punjab-ev-charging" },
   keywords: [
     "EV charging station in Punjab",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "EV charging station franchise Punjab",
   ],
 
-  ...pageSocialMetadata("EV Charging Stations in Punjab | Setup & Site Assessment", "Planning to set up an EV charging station in Punjab? Explore site opportunities in Amritsar, Ludhiana, Jalandhar, Mohali and more. Discuss site assessment, power feasibility and EV charging business options with MyEVStation.", "/punjab-ev-charging"),
+  ...pageSocialMetadata("EV Charging Station in Punjab | Setup & Site Assessment", "Explore EV charging station setup in Punjab for property owners, businesses, RWAs and fleet operators. Discuss site assessment, power feasibility and investment options across Amritsar, Ludhiana, Jalandhar and Mohali with MyEVStation.", "/punjab-ev-charging"),
 };
 
 const cityGroups = [
@@ -90,7 +90,7 @@ export default function PunjabEvChargingPage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:py-20 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#c7e7d0]">Punjab · City-wise site development</p>
-            <h1 className="mt-4 text-4xl font-black leading-tight sm:text-6xl">EV CHARGING STATION OPPORTUNITIES ACROSS PUNJAB.</h1>
+            <h1 className="mt-4 text-4xl font-black leading-tight sm:text-6xl">SET UP AN EV CHARGING STATION IN PUNJAB.</h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-white/85">Looking to set up an EV charging station in Punjab, host a charger at your property or explore a charging business? MyEVStation is building a Punjab-wide pipeline of potential sites across Amritsar, Ludhiana, Jalandhar, Mohali, Patiala and other markets. We assess local demand, existing chargers, electrical feasibility and site access before recommending a project.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={whatsapp} className="inline-flex items-center gap-2 rounded-xl bg-[#e87522] px-6 py-4 font-extrabold text-white">Suggest a site in Punjab <ArrowRight size={17} /></a>
