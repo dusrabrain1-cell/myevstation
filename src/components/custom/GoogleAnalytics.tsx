@@ -69,6 +69,8 @@ export default function GoogleAnalytics() {
         page_location: `${window.location.origin}${window.location.pathname}`,
         page_path: window.location.pathname,
         page_title: document.title,
+        cta_location: link.dataset.ctaLocation || "unlabelled",
+        cta_audience: link.dataset.ctaAudience || "unspecified",
       };
 
       if (contactMethod === "whatsapp") {
@@ -83,6 +85,8 @@ export default function GoogleAnalytics() {
         window.gtag?.("event", "contact_cta_click", {
           ...eventParams,
           contact_method: contactMethod,
+          cta_location: eventParams.cta_location,
+          cta_audience: eventParams.cta_audience,
         });
       }
     };
