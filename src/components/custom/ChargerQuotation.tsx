@@ -6,30 +6,30 @@ import { whatsappHref } from "@/lib/constants";
 
 const groups = [
   { title: "Smart sockets & light charging", rows: [
-    ["Lite 3.3 kW charging socket", "1 domestic 3-pin socket", "₹4,999", "Not stated in this rate card"],
-    ["Pro 3.3 kW charging socket (without 4G)", "1 domestic 3-pin socket", "₹5,499", "Not stated in this rate card"],
-    ["Pro 3.3 kW charging socket (with 4G)", "1 domestic 3-pin socket", "₹7,499", "Not stated in this rate card"],
+    ["Lite 3.3 kW charging socket", "1 domestic 3-pin socket", "₹4,999", "1 year"],
+    ["Pro 3.3 kW charging socket (without 4G)", "1 domestic 3-pin socket", "₹5,499", "1 year"],
+    ["Pro 3.3 kW charging socket (with 4G)", "1 domestic 3-pin socket", "₹7,499", "1 year"],
   ]},
   { title: "Blaze DC chargers for 2- & 3-wheelers", rows: [
-    ["3 kW Blaze DC fast charger", "Single gun · Type 6 / Type 7", "₹75,999", "Not stated in this rate card"],
-    ["3 kW Blaze DC fast charger", "Dual gun · Type 6 / Type 7", "₹86,999", "Not stated in this rate card"],
-    ["6 kW Blaze DC fast charger", "Single gun · Type 6 / Type 7", "₹1,39,999", "Not stated in this rate card"],
-    ["10 kW Blaze DC fast charger", "Single gun · Type 6 / Type 7", "₹1,79,999", "Not stated in this rate card"],
+    ["3 kW Blaze DC fast charger", "Single gun · Type 6 / Type 7", "₹75,999", "2 years"],
+    ["3 kW Blaze DC fast charger", "Dual gun · Type 6 / Type 7", "₹86,999", "2 years"],
+    ["6 kW Blaze DC fast charger", "Single gun · Type 6 / Type 7", "₹1,39,999", "2 years"],
+    ["10 kW Blaze DC fast charger", "Single gun · Type 6 / Type 7", "₹1,79,999", "2 years"],
   ]},
   { title: "AC chargers for cars", rows: [
-    ["7.4 kW AC charger", "Single Type 2 gun · without 4G", "₹24,999", "Not stated in this rate card"],
-    ["7.4 kW AC charger", "Single Type 2 gun · with 4G", "₹26,999", "Not stated in this rate card"],
-    ["11 kW AC charger", "Single Type 2 gun · without 4G", "₹34,999", "Not stated in this rate card"],
-    ["11 kW AC charger", "Single Type 2 gun · with 4G", "₹36,999", "Not stated in this rate card"],
-    ["22 kW AC charger", "Single 11 kW Type 2 gun · without 4G", "₹34,999", "Not stated in this rate card"],
-    ["22 kW AC charger", "Single 11 kW Type 2 gun · with 4G", "₹36,999", "Not stated in this rate card"],
+    ["7.4 kW AC charger", "Single Type 2 gun · without 4G", "₹24,999", "2 years"],
+    ["7.4 kW AC charger", "Single Type 2 gun · with 4G", "₹26,999", "2 years"],
+    ["11 kW AC charger", "Single Type 2 gun · without 4G", "₹34,999", "2 years"],
+    ["11 kW AC charger", "Single Type 2 gun · with 4G", "₹36,999", "2 years"],
+    ["22 kW AC charger", "Single 11 kW Type 2 gun · without 4G", "₹34,999", "2 years"],
+    ["22 kW AC charger", "Single 11 kW Type 2 gun · with 4G", "₹36,999", "2 years"],
   ]},
   { title: "DC chargers for cars, buses & fleets", rows: [
-    ["30 kW DC charger", "Single gun", "₹3,69,999", "Not stated in this rate card"],
-    ["60 kW DC charger", "Dual guns", "₹6,39,999", "Not stated in this rate card"],
-    ["120 kW DC charger", "Dual guns · true dynamic load sharing", "₹8,89,999", "Not stated in this rate card"],
-    ["180 kW DC charger", "Dual guns · true dynamic load sharing", "₹12,49,999", "Not stated in this rate card"],
-    ["240 kW DC charger", "Dual guns · true dynamic load sharing", "₹13,99,999", "Not stated in this rate card"],
+    ["30 kW DC charger", "Single gun", "₹3,69,999", "2 years"],
+    ["60 kW DC charger", "Dual guns", "₹6,39,999", "2 years"],
+    ["120 kW DC charger", "Dual guns · true dynamic load sharing", "₹8,89,999", "2 years"],
+    ["180 kW DC charger", "Dual guns · true dynamic load sharing", "₹12,49,999", "2 years"],
+    ["240 kW DC charger", "Dual guns · true dynamic load sharing", "₹13,99,999", "2 years"],
   ]},
 ];
 
@@ -38,6 +38,8 @@ const cmsSubscriptions = [
   ["Blaze AC charger", "₹12,500 / year"],
   ["DC charger", "₹20,000 / year"],
 ];
+
+const maintenanceRows = [["Smart sockets","1","₹1,299","₹1,599"],["Blaze AC 7 kW","2","₹1,999","₹2,999"],["Blaze AC 11/22 kW","2","₹1,999","₹4,999"],["Blaze DC 3/6/10 kW","2","₹3,999","₹6,999"],["Lightning DC 30 kW","2","₹8,999","₹16,999"],["Lightning DC 60 kW","2","₹8,999","₹28,999"],["Lightning DC 120 kW","2","₹8,999","₹52,999"],["Lightning DC 180/240 kW","2","₹8,999","₹84,999"]];
 
 function Table({ headers, rows, minWidth = "680px" }: { headers: string[]; rows: string[][]; minWidth?: string }) {
   const priceColumn = headers.findIndex((h) => /price|charge|cost|fee/i.test(h));
@@ -50,7 +52,7 @@ export default function ChargerQuotation({ audience = "land" }: { audience?: "la
       <div className="mx-auto max-w-3xl text-center">
         <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#d96a1b]">Charger quotation & service costs</p>
         <h2 className="mt-3 text-3xl font-black sm:text-5xl">Equipment prices, gun count and service charges</h2>
-        <p className="mt-4 leading-7 text-[#647067]">A clear, itemised comparison of equipment price, connector (gun) count, CMS options and installation terms. All equipment MRPs below are transcribed from the supplied Bolt.Earth rate card and include 5% GST. Warranty and AMC/CMC amounts are not stated in this rate card; these are equipment prices, not complete installed-site quotes.</p>
+        <p className="mt-4 leading-7 text-[#647067]">A clear, itemised comparison of equipment price, connector (gun) count, warranty, CMS options and maintenance. Equipment MRPs include 5% GST. AMC and CMC are annual charges after the stated warranty period; choose one service plan, not both.</p>
         <div className="mt-5 grid gap-3 text-left sm:grid-cols-3">
           <div className="rounded-xl border border-[#dfe7df] bg-white p-4"><p className="text-xs font-bold uppercase tracking-wide text-[#647067]">01 · Equipment</p><p className="mt-1 font-extrabold text-[#17212b]">Price + connector count</p></div>
           <div className="rounded-xl border border-[#dfe7df] bg-white p-4"><p className="text-xs font-bold uppercase tracking-wide text-[#647067]">02 · CMS plans</p><p className="mt-1 font-extrabold text-[#17212b]">Annual subscription options</p></div>
@@ -67,7 +69,7 @@ export default function ChargerQuotation({ audience = "land" }: { audience?: "la
         <div className="flex items-center gap-3 bg-[#123b4b] px-5 py-4 text-white"><span className="rounded-md bg-white/15 px-2 py-1 text-xs font-black">05</span><Wrench size={19}/><h3 className="font-extrabold">CMS subscription options</h3></div>
         <p className="px-5 py-4 text-sm leading-6 text-[#647067]">The supplier lists two CMS commercial options: a standard 15% charge on every transaction, or an Enterprise plan with the annual subscription below plus an additional 2.5% charge on every transaction. Confirm the selected plan, fee basis and applicable taxes before ordering.</p>
         <Table headers={["CMS category", "Annual subscription"]} rows={cmsSubscriptions} minWidth="560px"/>
-        <p className="px-5 py-4 text-sm leading-6 text-[#647067]">AMC/CMC charges are referenced in a separate supplier sheet that was not included with the supplied rate card. They are therefore not quoted here. Warranty periods are also not stated in this rate card; obtain SKU-specific written confirmation.</p>
+        <p className="px-5 pt-5 text-sm leading-6 text-[#647067]">Annual maintenance charges after warranty. AMC and CMC are alternative service plans and are not added together.</p><Table headers={["Hardware type", "Warranty (years)", "AMC / year", "CMC / year"]} rows={maintenanceRows} minWidth="720px"/><p className="px-5 py-4 text-xs leading-5 text-[#647067]">Annual charges apply per charger after warranty. Confirm coverage, applicable taxes, response times and exclusions with the supplier.</p>
       </article>
       <article className="mt-8 rounded-2xl border border-[#dfe7df] bg-white p-5 sm:p-6">
         <div className="mb-4 flex items-center gap-3"><span className="rounded-md bg-[#123b4b] px-2 py-1 text-xs font-black text-white">06</span><h3 className="text-lg font-black">Installation, software and included-service terms</h3></div>
@@ -76,12 +78,12 @@ export default function ChargerQuotation({ audience = "land" }: { audience?: "la
           ["Standard installation", "Complimentary; one installation visit", "Confirm exact installation scope and travel limits"],
           ["Additional installation visits", "₹650 per visit", "Confirm applicable taxes and what counts as a visit"],
           ["Site survey / bill of quantities", "Complimentary (FOC)", "BOQ is provided during the site survey"],
-          ["Free service / included support period", "Not stated in supplied quotation", "Supplier must specify exact days/months, start date, service hours, number of visits, travel limits and what is covered. Do not assume free service is included."],
+          ["AMC / CMC", "Annual charges after warranty are listed above; choose one plan.", "Confirm coverage, applicable taxes, response times and exclusions."],
           ["Service / manpower charge", "No amount stated in supplied quotation", "Obtain a separate written amount, billing frequency, staffing/technician hours, number of visits, response time and taxes"],
           ["Electrical upgrades, civil work, shipping", "Not confirmed as included", "Obtain an itemised site-specific quote before ordering"],
           ["Commission-related taxes", "TDS and applicable taxes apply on commission", "Confirm statutory deductions and invoicing"],
         ]} minWidth="760px"/>
-        <p className="mt-4 rounded-xl border border-[#f0d8c7] bg-[#fff8f2] p-4 text-sm leading-6 text-[#76543d]"><strong>Important — warranty and AMC/CMC are not specified here:</strong> the supplied rate card refers to a separate AMC/CMC sheet but it was not provided. No warranty duration, free-service period or manpower charge is assumed. Confirm these items, response times and exclusions in writing before ordering.</p>
+        <p className="mt-4 rounded-xl border border-[#f0d8c7] bg-[#fff8f2] p-4 text-sm leading-6 text-[#76543d]"><strong>Important:</strong> AMC and CMC are separate alternatives charged annually after warranty. The schedule above gives supplier-provided rates; confirm exact coverage, taxes, response times and exclusions in writing.</p>
       </article>
       <div className="mt-8 flex flex-wrap gap-3"><a href={audience === "society" ? whatsappHref("Hello MyEVStation, please share an itemised EV charging quotation for our society, including charger quantity, connector count, installation, CMS and service duration.") : whatsappHref("Hello MyEVStation, please share an itemised EV charging quotation for my site, including charger quantity, connector count, installation, CMS and service duration.")} className="inline-flex items-center rounded-xl bg-[#0b5a42] px-5 py-3.5 font-extrabold text-white">Request itemised quotation</a><a href={audience === "society" ? "#enquire" : "/without-land#enquire"} className="inline-flex items-center rounded-xl border border-[#cdd8ce] px-5 py-3.5 font-bold text-[#304438]">{audience === "society" ? "Discuss society requirements" : "Ask about managed packages"}</a></div>
     </div>
