@@ -8,8 +8,8 @@ import { whatsappHref } from "@/lib/constants";
 import { ArrowRight, MapPin, Building2, CheckCircle2, CarFront, Truck, ClipboardCheck, Store } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: fitMetaTitle("EV Charging Station in Punjab | Setup & Site Assessment"),
-  description: fitMetaDescription("Explore EV charging station setup in Punjab for property owners, businesses, RWAs and fleet operators. Discuss site assessment, power feasibility and investment options across Amritsar, Ludhiana, Jalandhar and Mohali with MyEVStation."),
+  title: fitMetaTitle("EV Charging Stations in Punjab | Setup & Site Assessment | MyEVStation"),
+  description: fitMetaDescription("Planning to set up an EV charging station in Punjab? Explore site assessment, electrical feasibility and investment models for property owners, RWAs, businesses and fleets across Punjab with MyEVStation."),
   alternates: { canonical: "/punjab-ev-charging" },
   keywords: [
     "EV charging station in Punjab",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "EV charging station franchise Punjab",
   ],
 
-  ...pageSocialMetadata("EV Charging Station in Punjab | Setup & Site Assessment", "Explore EV charging station setup in Punjab for property owners, businesses, RWAs and fleet operators. Discuss site assessment, power feasibility and investment options across Amritsar, Ludhiana, Jalandhar and Mohali with MyEVStation.", "/punjab-ev-charging"),
+  ...pageSocialMetadata("EV Charging Stations in Punjab | Setup & Site Assessment | MyEVStation", "Planning to set up an EV charging station in Punjab? Explore site assessment, electrical feasibility and investment models for property owners, RWAs, businesses and fleets across Punjab with MyEVStation.", "/punjab-ev-charging"),
 };
 
 const cityGroups = [
@@ -188,6 +188,7 @@ export default function PunjabEvChargingPage() {
         </div>
       </section>
       <SeoFaq eyebrow="Punjab site development" title="Punjab EV charging: frequently asked questions" items={[
+        { question: "How do I set up an EV charging station in Punjab?", answer: "Start by identifying the property and intended users, confirming written site or parking permission, checking electrical capacity with a qualified professional, and assessing nearby charging demand and competing locations. Then compare charger specifications, itemised installation and operating costs, and owner-funded or operator-partnership terms. Proceed only after site feasibility and responsibilities are documented." },
         { question: "Which Punjab cities is MyEVStation targeting?", answer: "The current prospecting plan covers Majha, Doaba, Malwa and Tricity catchments, including Amritsar, Jalandhar, Ludhiana, Bathinda, Patiala, Mohali, Zirakpur, Hoshiarpur, Pathankot, Firozpur, Fazilka, Faridkot, Muktsar, Mansa and other listed markets. These are outreach areas, not a verified list of places with no chargers." },
         { question: "Which areas in Punjab have no EV charging stations?", answer: "We cannot responsibly label an entire city or locality as having no chargers without current field verification. Public directories can be incomplete. Check operator apps and maps, connector compatibility, opening hours, public access and operational status, then visit the proposed location before calling it underserved." },
         { question: "What types of locations are suitable for EV charging in Punjab?", answer: "Potential sites include authorised commercial parking, markets, hotels, housing societies, industrial properties, fleet depots, e-rickshaw or delivery hubs and highway-facing businesses. Suitability depends on demand, dwell time, access, property permission and electrical capacity." },
