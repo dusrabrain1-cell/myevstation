@@ -93,10 +93,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const titleOverrides: Record<string, string> = {
     "ev-charging-station-installation-cost-india-ac-vs-dc": "EV Charger Installation Cost: AC vs DC",
-    "ev-charging-station-investment-cost-india": "EV Charging Station Investment Cost India",
+    "ev-charging-station-investment-cost-india": "EV Charging Station Cost in India: Investment & Setup Breakdown",
     "ev-charging-station-business-model-investment-revenue-roi": "EV Charging Station Business Model: Investment & ROI",
   };
   const descriptionOverrides: Record<string, string> = {
+    "ev-charging-station-investment-cost-india": "Understand EV charging station investment in India, including AC/DC chargers, electrical upgrades, installation, software and operating costs. Compare project costs before requesting a site assessment.",
     "ev-charging-station-business-model-investment-revenue-roi": "Compare EV charging station business models in India. Review investment, charging revenue, operating costs and ROI for owners, site hosts, leases and operators.",
   };
   const title = fitMetaTitle(titleOverrides[slug] || article.seo?.metaTitle || article.title);
@@ -153,7 +154,9 @@ export default async function BlogArticlePage({ params }: PageProps) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
-    description: article.seo?.metaDescription || article.excerpt || article.title,
+    description: article.slug === "ev-charging-station-investment-cost-india"
+      ? "Understand EV charging station investment in India, including AC/DC chargers, electrical upgrades, installation, software and operating costs. Compare project costs before requesting a site assessment."
+      : article.seo?.metaDescription || article.excerpt || article.title,
     mainEntityOfPage: articleUrl,
     url: articleUrl,
     ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
