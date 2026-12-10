@@ -52,10 +52,10 @@ export default function ChargerQuotation({ audience = "land" }: { audience?: "la
       <div className="mx-auto max-w-3xl text-center">
         <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#d96a1b]">Charger quotation & service costs</p>
         <h2 className="mt-3 text-3xl font-black sm:text-5xl">Equipment prices, gun count and service charges</h2>
-        <p className="mt-4 leading-7 text-[#647067]">A clear, itemised comparison of equipment price, connector (gun) count, warranty, CMS options and maintenance. Equipment MRPs include 5% GST. AMC and CMC are annual charges after the stated warranty period; choose one service plan, not both.</p>
+        <p className="mt-4 leading-7 text-[#647067]">A clear, itemised comparison of equipment price, connector (gun) count, warranty and maintenance. Equipment MRPs include 5% GST. AMC and CMC are annual charges after the stated warranty period; choose one service plan, not both.</p>
         <div className="mt-5 grid gap-3 text-left sm:grid-cols-3">
           <div className="rounded-xl border border-[#dfe7df] bg-white p-4"><p className="text-xs font-bold uppercase tracking-wide text-[#647067]">01 · Equipment</p><p className="mt-1 font-extrabold text-[#17212b]">Price + connector count</p></div>
-          <div className="rounded-xl border border-[#dfe7df] bg-white p-4"><p className="text-xs font-bold uppercase tracking-wide text-[#647067]">02 · CMS plans</p><p className="mt-1 font-extrabold text-[#17212b]">Annual subscription options</p></div>
+          
           <div className="rounded-xl border border-[#dfe7df] bg-white p-4"><p className="text-xs font-bold uppercase tracking-wide text-[#647067]">03 · Other fees</p><p className="mt-1 font-extrabold text-[#17212b]">CMS + installation + service terms</p></div>
         </div>
       </div>
@@ -66,15 +66,12 @@ export default function ChargerQuotation({ audience = "land" }: { audience?: "la
       </div>
       {groups.map((g, index) => <article key={g.title} className="mt-6 overflow-hidden rounded-2xl border border-[#dfe7df] bg-white shadow-sm"><div className="flex flex-wrap items-center gap-3 bg-[#123b4b] px-5 py-4 text-white"><span className="rounded-md bg-white/15 px-2 py-1 text-xs font-black tabular-nums">{String(index + 1).padStart(2, "0")}</span><h3 className="font-extrabold">{g.title}</h3></div><Table headers={["Charger / power", "Connector / gun count", "Quoted equipment price (incl. 5% GST)", "Warranty"]} rows={g.rows} minWidth="760px"/></article>)}
       <article className="mt-8 overflow-hidden rounded-2xl border border-[#dfe7df] bg-white shadow-sm">
-        <div className="flex items-center gap-3 bg-[#123b4b] px-5 py-4 text-white"><span className="rounded-md bg-white/15 px-2 py-1 text-xs font-black">05</span><Wrench size={19}/><h3 className="font-extrabold">CMS subscription options</h3></div>
-        <p className="px-5 py-4 text-sm leading-6 text-[#647067]">The supplier lists two CMS commercial options: a standard 15% charge on every transaction, or an Enterprise plan with the annual subscription below plus an additional 2.5% charge on every transaction. Confirm the selected plan, fee basis and applicable taxes before ordering.</p>
-        <Table headers={["CMS category", "Annual subscription"]} rows={cmsSubscriptions} minWidth="560px"/>
-        <p className="px-5 pt-5 text-sm leading-6 text-[#647067]">Annual maintenance charges after warranty. AMC and CMC are alternative service plans and are not added together.</p><Table headers={["Hardware type", "Warranty (years)", "AMC / year", "CMC / year"]} rows={maintenanceRows} minWidth="720px"/><p className="px-5 py-4 text-xs leading-5 text-[#647067]">Annual charges apply per charger after warranty. Confirm coverage, applicable taxes, response times and exclusions with the supplier.</p>
+        <div className="flex items-center gap-3 bg-[#123b4b] px-5 py-4 text-white"><span className="rounded-md bg-white/15 px-2 py-1 text-xs font-black">05</span><Wrench size={19}/><h3 className="font-extrabold">Annual maintenance after warranty</h3></div>
+        <p className="px-5 pt-5 text-sm leading-6 text-[#647067]">AMC and CMC are alternative service plans and are not added together. Choose one plan after the warranty period.</p><Table headers={["Hardware type", "Warranty (years)", "AMC / year", "CMC / year"]} rows={maintenanceRows} minWidth="720px"/><p className="px-5 py-4 text-xs leading-5 text-[#647067]">Annual charges apply per charger after warranty. Confirm coverage, applicable taxes, response times and exclusions with the supplier.</p>
       </article>
       <article className="mt-8 rounded-2xl border border-[#dfe7df] bg-white p-5 sm:p-6">
         <div className="mb-4 flex items-center gap-3"><span className="rounded-md bg-[#123b4b] px-2 py-1 text-xs font-black text-white">06</span><h3 className="text-lg font-black">Installation, software and included-service terms</h3></div>
         <Table headers={["Item", "Supplied term", "What to confirm"]} rows={[
-          ["Charging-management software (CMS)", "Standard: 15% per transaction; Enterprise: annual subscription (₹4,250 smart socket / ₹12,500 Blaze AC / ₹20,000 DC) + 2.5% per transaction", "Confirm selected plan, billing basis, GST and settlement cycle"],
           ["Standard installation", "Complimentary; one installation visit", "Confirm exact installation scope and travel limits"],
           ["Additional installation visits", "₹650 per visit", "Confirm applicable taxes and what counts as a visit"],
           ["Site survey / bill of quantities", "Complimentary (FOC)", "BOQ is provided during the site survey"],
