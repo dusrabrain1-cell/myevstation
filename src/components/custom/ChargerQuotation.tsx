@@ -33,12 +33,6 @@ const groups = [
   ]},
 ];
 
-const cmsSubscriptions = [
-  ["Smart socket", "₹4,250 / year"],
-  ["Blaze AC charger", "₹12,500 / year"],
-  ["DC charger", "₹20,000 / year"],
-];
-
 const maintenanceRows = [["Smart sockets","1","₹1,299","₹1,599"],["Blaze AC 7 kW","2","₹1,999","₹2,999"],["Blaze AC 11/22 kW","2","₹1,999","₹4,999"],["Blaze DC 3/6/10 kW","2","₹3,999","₹6,999"],["Lightning DC 30 kW","2","₹8,999","₹16,999"],["Lightning DC 60 kW","2","₹8,999","₹28,999"],["Lightning DC 120 kW","2","₹8,999","₹52,999"],["Lightning DC 180/240 kW","2","₹8,999","₹84,999"]];
 
 function Table({ headers, rows, minWidth = "680px" }: { headers: string[]; rows: string[][]; minWidth?: string }) {
@@ -53,7 +47,7 @@ export default function ChargerQuotation({ audience = "land" }: { audience?: "la
         <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#d96a1b]">Charger quotation & service costs</p>
         <h2 className="mt-3 text-3xl font-black sm:text-5xl">Equipment prices, gun count and service charges</h2>
         <p className="mt-4 leading-7 text-[#647067]">A clear, itemised comparison of equipment price, connector (gun) count, warranty and maintenance. Equipment MRPs include 5% GST. AMC and CMC are annual charges after the stated warranty period; choose one service plan, not both.</p>
-        <div className="mt-5 grid gap-3 text-left sm:grid-cols-3">
+        <div className="mt-5 grid gap-3 text-left sm:grid-cols-2">
           <div className="rounded-xl border border-[#dfe7df] bg-white p-4"><p className="text-xs font-bold uppercase tracking-wide text-[#647067]">01 · Equipment</p><p className="mt-1 font-extrabold text-[#17212b]">Price + connector count</p></div>
           
           <div className="rounded-xl border border-[#dfe7df] bg-white p-4"><p className="text-xs font-bold uppercase tracking-wide text-[#647067]">03 · Other fees</p><p className="mt-1 font-extrabold text-[#17212b]">CMS + installation + service terms</p></div>
