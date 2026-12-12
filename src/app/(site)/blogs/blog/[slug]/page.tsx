@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE } from "@/lib/constants";
+import { SITE, whatsappHref } from "@/lib/constants";
 import { fitMetaDescription, fitMetaTitle } from "@/lib/seo-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -92,15 +92,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!article) return { title: "Article not found", robots: { index: false, follow: true } };
 
   const titleOverrides: Record<string, string> = {
-    "ev-charging-station-installation-cost-india-ac-vs-dc": "EV Charger Installation Cost: AC vs DC",
-    "ev-charging-station-investment-cost-india": "EV Charging Station Cost in India: Investment & Setup Breakdown",
-    "ev-charging-station-franchise-india-costs-partnerships": "EV Charging Station Franchise Cost in India | MyEVStation",
-    "ev-charging-station-business-model-investment-revenue-roi": "EV Charging Station Business Model: Investment & ROI",
+    "ev-charging-station-installation-cost-india-ac-vs-dc": "EV Charger Installation Cost in India: AC vs DC | MyEVStation",
+    "ev-charging-station-investment-cost-india": "EV Charging Station Cost in India: Setup & Investment Guide",
+    "ev-charging-station-franchise-india-costs-partnerships": "EV Charging Station Franchise in India: Costs & Models",
+    "ev-charging-station-business-model-investment-revenue-roi": "EV Charging Station Business Model in India: Investment & ROI",
+    "ev-charging-stations-at-petrol-pumps-in-india": "EV Charging at Petrol Pumps in India: Setup & Business Model",
+    "ev-charging-station-for-office-buildings-india": "EV Charging for Offices in India: Setup, Costs & Workplace Guide",
   };
   const descriptionOverrides: Record<string, string> = {
-    "ev-charging-station-investment-cost-india": "Understand EV charging station investment in India, including AC/DC chargers, electrical upgrades, installation, software and operating costs. Compare project costs before requesting a site assessment.",
-    "ev-charging-station-franchise-india-costs-partnerships": "Explore EV charging station franchise costs in India. Compare franchise, dealership and operator models, site requirements, revenue sharing and application checks before investing.",
-    "ev-charging-station-business-model-investment-revenue-roi": "Compare EV charging station business models in India. Review investment, charging revenue, operating costs and ROI for owners, site hosts, leases and operators.",
+    "ev-charging-station-investment-cost-india": "Planning an EV charging station in India? Review charger prices, electrical upgrades, installation, civil work, software and working capital. Get a site-specific cost assessment before investing.",
+    "ev-charging-station-franchise-india-costs-partnerships": "Compare EV charging franchise, dealership and site-partner models in India. Understand investment components, site requirements, revenue sharing and questions to ask before signing.",
+    "ev-charging-station-business-model-investment-revenue-roi": "Compare EV charging station business models in India for investors and site owners. Understand equipment investment, charging revenue, operating costs and site-specific ROI assumptions.",
+    "ev-charging-stations-at-petrol-pumps-in-india": "Explore EV charging at petrol pumps in India. Review site layout, electrical capacity, AC and DC charger options, safety, investment factors and operator partnership models.",
+    "ev-charging-station-for-office-buildings-india": "Plan workplace EV charging in India. Assess employee and visitor demand, parking, electrical load, installation costs and operator models for offices and coworking spaces.",
   };
   const title = fitMetaTitle(titleOverrides[slug] || article.seo?.metaTitle || article.title);
   const description = fitMetaDescription(descriptionOverrides[slug] || article.seo?.metaDescription || article.excerpt || `Read ${article.title} — practical EV charging station guidance from MyEVStation.`);
@@ -214,7 +218,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                 <h2 className="text-lg font-extrabold text-[#173d2e]">Planning EV charging for a commercial property?</h2>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-[#53665a]">Share your city, property type, parking capacity and available electrical details. MyEVStation can review the information and discuss a site-specific assessment.</p>
               </div>
-              <Link href={`/contact?source=${encodeURIComponent(article.slug)}`} className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0b5a42] px-5 py-3 text-sm font-bold text-white hover:bg-[#084b37]">Request site assessment</Link>
+              <a href={whatsappHref(`Hello MyEVStation, I am enquiring about EV charging for a commercial property after reading the ${article.slug} guide. Please help me assess my site.`)} data-cta-location="article_commercial_property_assessment" data-cta-audience="commercial_property" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0b5a42] px-5 py-3 text-sm font-bold text-white hover:bg-[#084b37]">Discuss on WhatsApp</a>
             </aside>
           )}
 
@@ -234,7 +238,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">
                 <Link href="/ev-charging-calculator" className="inline-flex items-center justify-center rounded-lg border border-[#0b5a42] px-4 py-3 text-sm font-bold text-[#0b5a42] hover:bg-white">Open calculator</Link>
-                <Link href="/contact" className="inline-flex items-center justify-center rounded-lg bg-[#0b5a42] px-4 py-3 text-sm font-bold text-white hover:bg-[#084b37]">Request site assessment</Link>
+                <a href={whatsappHref("Hello MyEVStation, I have read your EV charging station business model and ROI guide. I would like to discuss my investment and site requirements.")} data-cta-location="article_roi_assessment" data-cta-audience="investor" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-[#0b5a42] px-4 py-3 text-sm font-bold text-white hover:bg-[#084b37]">Discuss on WhatsApp</a>
               </div>
             </aside>
           )}
@@ -298,7 +302,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                 Tell MyEVStation whether you are an investor, property owner or aspiring operator. We can review your city, site access, available power and preferred investment model before discussing a suitable proposal. Commercial terms and returns are site-specific and are not guaranteed.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/contact?source=franchise-guide" className="rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#0b5a42] hover:bg-cream">Discuss a partnership</Link>
+                <a href={whatsappHref("Hello MyEVStation, I am enquiring about EV charging franchise and partnership options after reading your guide. Please share the next steps.")} data-cta-location="article_franchise_partnership" data-cta-audience="franchise_partner" target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#0b5a42] hover:bg-cream">Discuss on WhatsApp</a>
                 <Link href="/without-land" className="rounded-lg border border-white/50 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Explore without land</Link>
                 <Link href="/ev-charging-calculator" className="rounded-lg border border-white/50 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Estimate investment</Link>
               </div>
@@ -310,7 +314,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                 Share your city, site type, parking access, available electrical load and investment preference. MyEVStation can review the information and discuss a site-specific feasibility assessment and itemised proposal. Costs, utilisation, revenue and payback depend on the site and are not guaranteed.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href={article.slug === "ev-charging-station-investment-cost-india" ? "/contact?source=investment-cost-guide" : "/contact?source=investment-roi-guide"} className="rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#0b5a42] hover:bg-cream">Request an investment assessment</Link>
+                <a href={whatsappHref(article.slug === "ev-charging-station-investment-cost-india" ? "Hello MyEVStation, I am enquiring about EV charging station setup cost and investment in India. Please help me understand the cost for my site." : "Hello MyEVStation, I am enquiring about EV charging station investment, business models and ROI. Please help me assess my requirements.")} data-cta-location="article_investment_assessment" data-cta-audience="investor" target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#0b5a42] hover:bg-cream">Discuss on WhatsApp</a>
                 <Link href="/ev-charging-calculator" className="rounded-lg border border-white/50 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Estimate your project</Link>
                 <Link href="/business-model" className="rounded-lg border border-white/50 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Compare business models</Link>
               </div>
@@ -323,7 +327,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/ev-charging-calculator" className="rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#0b5a42] hover:bg-cream">Open calculator</Link>
-                <Link href="/contact" className="rounded-lg border border-white/50 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Discuss your site</Link>
+                <a href={whatsappHref(`Hello MyEVStation, I am enquiring about EV charging after reading the ${article.title} guide. Please guide me on site suitability and next steps.`)} data-cta-location="article_general_enquiry" data-cta-audience="prospective_customer" target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/50 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Discuss on WhatsApp</a>
                 <Link href="/blogs" className="rounded-lg border border-white/50 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">All blogs</Link>
               </div>
             </>
