@@ -46,6 +46,32 @@ export default function GoogleAnalytics() {
       const href = link.href;
       const linkText = link.textContent?.trim().slice(0, 100) || "Contact link";
 
+      // Measure navigation to the contact page separately from direct contact-method clicks.
+      // Keep attribution bounded and never forward arbitrary query strings to GA4.
+      const contactPageUrl = new URL(href, window.location.origin);
+      if (
+        contactPageUrl.origin === window.location.origin &&
+        ["/contact", "/contact/"].includes(contactPageUrl.pathname)
+      ) {
+        const rawSource = contactPageUrl.searchParams.get("source") || "";
+        const contactSource = /^[a-zA-Z0-9_-]{1,80}$/.test(rawSource) ? rawSource : undefined;
+        const contactPageParams = {
+          link_url: `${window.location.origin}/contact`,
+          link_text: linkText,
+          page_location: `${window.location.origin}${window.location.pathname}`,
+          page_path: window.location.pathname,
+          page_title: document.title,
+          cta_location: link.dataset.ctaLocation || "unlabelled",
+          cta_audience: link.dataset.ctaAudience || "unspecified",
+          ...(contactSource ? { contact_source: contactSource } : {}),
+        };
+        window.gtag?.("event", "contact_page_click", contactPageParams);
+        window.gtag?.("event", "contact_cta_click", {
+          ...contactPageParams,
+          contact_method: "contact_page",
+        });
+      }
+
       let contactMethod: "whatsapp" | "phone" | "email" | null = null;
 
       if (href.startsWith("https://wa.me/") || href.startsWith("https://api.whatsapp.com/")) {
