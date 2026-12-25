@@ -1430,13 +1430,14 @@ export const blogSixteen = {
   categories: ["Office Buildings", "EV Charging Infrastructure"],
   publishedAt: "2026-10-20T00:00:00.000Z",
   seo: {
-    metaTitle: "EV Charging for Offices & Coworking Spaces in India | MyEVStation",
-    metaDescription: "Explore EV charging for offices, workplaces and coworking spaces in India. Assess employee demand, parking, electrical load, installation costs and operator models."
+    metaTitle: "Office & Coworking EV Charger Installation | MyEVStation",
+    metaDescription: "Plan EV charger installation for offices, coworking spaces and corporate campuses. Assess parking demand, electrical load, permissions, AC/DC options and operator models."
   },
   body: [
     paragraph("EV charger installation for an office building in India can serve employees, visitors, tenants and company fleets while vehicles remain parked during the workday. Office campuses and coworking spaces should begin with workplace charging demand, parking access, electrical capacity, building permissions and a clearly defined operating model."),
     paragraph("This workplace EV charging guide explains how office owners, facility managers, commercial landlords and coworking operators can assess a project before buying equipment or signing an operator agreement. Requirements, project costs and results vary, so use a site-specific assessment rather than a generic estimate."),
     paragraph("Quick answer for an office or corporate campus: begin with employee, visitor and fleet demand; confirm who controls the parking area; obtain written property approval; and have a qualified professional assess sanctioned load, peak demand, cable routes, protection and metering. Select AC or DC charging only after matching charger capacity to vehicle dwell time and the building's electrical capability."),
+    paragraph("Manage an office, coworking space or corporate campus? Request a workplace site assessment at https://www.myevstation.co.in/contact?source=office-workplace-charging-guide. Share the city, parking capacity, intended users and available electrical details so the team can review site suitability and discuss a practical starting scope. Requirements and commercial terms depend on the property."),
     paragraph("To install EV chargers in a corporate campus, define the intended users and access rules first. Decide whether charging is an employee amenity, a paid service or an operator-managed host-site arrangement. A small measured pilot can help establish actual usage before expanding the number of bays."),
     heading("EV charger for a coworking space: what should operators plan?"),
     paragraph("A coworking space may serve members, day visitors, staff and tenants who park for different lengths of time. Before installing EV chargers, check whether parking is controlled by the coworking operator or landlord, whether charging bays can be allocated to members and visitors, and how access will work during busy hours. A practical pilot can begin with a small number of bays, clear booking or first-come rules, usage reporting and a defined process for billing and support."),
