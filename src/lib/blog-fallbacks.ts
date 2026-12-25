@@ -2668,8 +2668,8 @@ export const blogTwentyEight = {
   categories: ["EV Charging Infrastructure", "Petrol Pumps", "EV Business"],
   publishedAt: "2026-10-26T00:00:00.000Z",
   seo: {
-    metaTitle: "EV Charging Stations at Petrol Pumps in India | MyEVStation",
-    metaDescription: "Explore EV charging at petrol pumps in India. Learn site selection, AC vs DC chargers, electrical load, safety, investment factors and operator partnership models.",
+    metaTitle: "EV Charging at Petrol Pumps in India: Guide for Owners | MyEVStation",
+    metaDescription: "Own or operate a petrol pump in India? Explore EV charging site suitability, AC and DC charger options, electrical capacity, safety, investment factors and operator partnerships.",
   },
   body: [
     paragraph("Petrol pumps are familiar refuelling destinations with established vehicle access, forecourts and customer facilities. As electric vehicles become more common, some fuel retailers are evaluating whether part of their property could also support EV charging. The opportunity is worth assessing, but an EV charging installation is not simply a charger placed beside a fuel dispenser. It requires a separate review of site layout, electrical infrastructure, safety, demand and operating responsibilities."),
