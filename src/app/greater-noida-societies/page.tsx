@@ -8,8 +8,8 @@ import { whatsappHref } from "@/lib/constants";
 import { ArrowRight, Building2, CheckCircle2, MapPin, ShieldCheck, CarFront, Bike, ClipboardCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: fitMetaTitle("EV Charging Stations in Greater Noida for Societies & RWAs | MyEVStation"),
-  description: fitMetaDescription("Looking for EV charging stations in Greater Noida? MyEVStation helps housing societies and RWAs assess resident and visitor chargers, electrical load, installation costs and site feasibility."),
+  title: fitMetaTitle("EV Chargers for Housing Societies in Greater Noida | MyEVStation"),
+  description: fitMetaDescription("Greater Noida RWA or apartment planning EV chargers? Compare resident and visitor charging, electrical load, installation costs and site feasibility with MyEVStation."),
   alternates: { canonical: "/greater-noida-societies" },
   keywords: [
     "EV charging Greater Noida society",
