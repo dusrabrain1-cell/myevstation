@@ -8,8 +8,8 @@ import { whatsappHref } from "@/lib/constants";
 import { ArrowRight, Building2, CheckCircle2, MapPin, ShieldCheck, CarFront, Bike, Store, ClipboardCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: fitMetaTitle("EV Charging Station in Amritsar | Markets & Societies | MyEVStation"),
-  description: fitMetaDescription("Explore EV charging station opportunities in Amritsar for commercial markets, hotels, parking sites, fleets and housing societies. Assess charger options, site feasibility and installation costs with MyEVStation."),
+  title: fitMetaTitle("Set Up an EV Charging Station in Amritsar | MyEVStation"),
+  description: fitMetaDescription("Own or manage a property in Amritsar? Explore setting up EV charging at markets, hotels, parking sites, fleets or housing societies. Discuss site feasibility and installation costs with MyEVStation."),
   alternates: { canonical: "/amritsar-ev-charging" },
   keywords: [
     "EV charging station Amritsar",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     "EV charging station business Amritsar",
   ],
 
-  ...pageSocialMetadata("EV Charging Station in Amritsar | Markets & Societies | MyEVStation", "Explore EV charging station opportunities in Amritsar for commercial markets, hotels, parking sites, fleets and housing societies. Assess charger options, site feasibility and installation costs with MyEVStation.", "/amritsar-ev-charging"),
+  ...pageSocialMetadata("Set Up an EV Charging Station in Amritsar | MyEVStation", "Own or manage a property in Amritsar? Explore setting up EV charging at markets, hotels, parking sites, fleets or housing societies. Discuss site feasibility and installation costs with MyEVStation.", "/amritsar-ev-charging"),
 };
 
 const zones = [
