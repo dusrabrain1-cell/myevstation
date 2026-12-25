@@ -8,8 +8,8 @@ import { whatsappHref } from "@/lib/constants";
 import { ArrowRight, MapPin, Building2, CheckCircle2, CarFront, Truck, ClipboardCheck, Store } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: fitMetaTitle("EV Charging Stations in Punjab | Setup & Site Assessment | MyEVStation"),
-  description: fitMetaDescription("Planning to set up an EV charging station in Punjab? Explore site assessment, electrical feasibility and investment models for property owners, RWAs, businesses and fleets across Punjab with MyEVStation."),
+  title: fitMetaTitle("Set Up an EV Charging Station in Punjab | MyEVStation"),
+  description: fitMetaDescription("Own or manage property in Punjab? Explore setting up EV charging at commercial sites, housing societies, hotels and fleet locations. Discuss site feasibility and investment options with MyEVStation."),
   alternates: { canonical: "/punjab-ev-charging" },
   keywords: [
     "EV charging station in Punjab",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "EV charging station franchise Punjab",
   ],
 
-  ...pageSocialMetadata("EV Charging Stations in Punjab | Setup & Site Assessment | MyEVStation", "Planning to set up an EV charging station in Punjab? Explore site assessment, electrical feasibility and investment models for property owners, RWAs, businesses and fleets across Punjab with MyEVStation.", "/punjab-ev-charging"),
+  ...pageSocialMetadata("Set Up an EV Charging Station in Punjab | MyEVStation", "Own or manage property in Punjab? Explore setting up EV charging at commercial sites, housing societies, hotels and fleet locations. Discuss site feasibility and investment options with MyEVStation.", "/punjab-ev-charging"),
 };
 
 const cityGroups = [
