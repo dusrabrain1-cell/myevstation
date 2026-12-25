@@ -459,8 +459,8 @@ export const blogSix = {
   categories: ["Business Model", "Investment", "ROI"],
   publishedAt: "2026-10-20T00:00:00.000Z",
   seo: {
-    metaTitle: "EV Charging Station Business Model: Investment & ROI | MyEVStation",
-    metaDescription: "Explore EV charging station business models in India. Compare investor, site-host, lease and operator options, understand costs and charging revenue, and assess ROI with realistic site-specific assumptions."
+    metaTitle: "EV Charging Station Business Model in India: Cost & ROI | MyEVStation",
+    metaDescription: "Explore EV charging station business models in India. Compare investor, site-host, lease and operator options, setup costs, charging revenue, operating profit and realistic ROI."
   },
   body: [
     paragraph("An EV charging station can be structured in different ways: an investor may own the equipment, a property owner may host it, or a charging operator may manage the technology and customer experience. The commercial result depends on the agreement, site demand, charger utilisation, electricity costs and other expenses—not simply on installing a charger."),
