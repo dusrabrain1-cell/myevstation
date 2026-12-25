@@ -19,6 +19,8 @@ export default function GoogleAnalytics() {
   // Send sanitized page views from Next.js routes only (never query strings).
   useEffect(() => {
     if (!measurementId || !pathname) return;
+    // Keep Vercel preview and local-development traffic out of production GA4 reports.
+    if (!["myevstation.co.in", "www.myevstation.co.in"].includes(window.location.hostname)) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function (...args: unknown[]) {
       window.dataLayer?.push(args);
@@ -34,6 +36,8 @@ export default function GoogleAnalytics() {
     if (!measurementId) return;
 
     const trackClick = (event: MouseEvent) => {
+      // Only measure contact CTA activity on the canonical production host.
+      if (!["myevstation.co.in", "www.myevstation.co.in"].includes(window.location.hostname)) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
       const link = target.closest<HTMLAnchorElement>("a[href]");
