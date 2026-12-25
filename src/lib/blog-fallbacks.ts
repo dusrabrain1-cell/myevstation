@@ -184,8 +184,8 @@ export const blogThree = {
   categories: ["Investment Cost", "EV Charging Business"],
   publishedAt: "2026-10-20T00:00:00.000Z",
   seo: {
-    metaTitle: "EV Charging Station Setup Cost in India: Full Cost Breakdown | MyEVStation",
-    metaDescription: "Understand EV charging station setup cost in India, from AC/DC charger equipment and electrical load upgrades to installation, civil work, software and working capital. Request a site-specific cost assessment.",
+    metaTitle: "EV Charging Station Cost in India: Setup & Installation | MyEVStation",
+    metaDescription: "Planning an EV charging station in India? Understand setup and installation costs, charger equipment, electrical upgrades, civil work and operating expenses. Request a site-specific cost assessment.",
   },
   body: [
     paragraph("The cost of setting up an EV charging station in India depends on much more than the charger purchase price. Your total project budget may include charging equipment, electrical infrastructure, installation, civil work, software, commissioning, ongoing operations and working capital. This guide explains the main cost components to assess before requesting quotations or investing."),
