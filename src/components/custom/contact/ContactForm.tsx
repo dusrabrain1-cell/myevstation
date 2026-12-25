@@ -57,34 +57,37 @@ export function ContactForm({
       window.location.assign(whatsappUrl);
     };
 
-    // Queue analytics commands even when the GA script has not loaded yet.
-    // The gtag.js loader consumes this queue when it becomes available.
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = window.gtag || function (...args: unknown[]) {
-      window.dataLayer?.push(arguments);
-    };
+    // Keep preview and local-development submissions out of production GA4.
+    // The WhatsApp handoff still works normally on every host.
+    const isProductionHost = ["myevstation.co.in", "www.myevstation.co.in"].includes(window.location.hostname);
+    if (isProductionHost) {
+      // Queue analytics commands even when the GA script has not loaded yet.
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function (...args: unknown[]) {
+        window.dataLayer?.push(arguments);
+      };
 
-    const eventParams = {
-      // Avoid sending the WhatsApp URL/query string to GA4; it contains the visitor details and message.
-      contact_method: "whatsapp",
-      contact_source: leadSource,
-      lead_method: "whatsapp_form",
-      lead_source: leadSource,
-      page_location: `${window.location.origin}${window.location.pathname}`,
-      page_path: window.location.pathname,
-      page_title: document.title,
-    };
+      const eventParams = {
+        // Never send visitor details, message text or the WhatsApp URL/query string to GA4.
+        contact_method: "whatsapp",
+        contact_source: leadSource,
+        lead_method: "whatsapp_form",
+        lead_source: leadSource,
+        page_location: `${window.location.origin}${window.location.pathname}`,
+        page_path: window.location.pathname,
+        page_title: document.title,
+      };
 
-    // Track the validated form separately from a confirmed lead: the visitor still needs to send the pre-filled WhatsApp message.
-    window.gtag("event", "contact_form_submit", eventParams);
-    // GA4 recommended lead event: validated enquiry intent before the visitor sends the WhatsApp message.
-    window.gtag("event", "generate_lead", { ...eventParams, method: "whatsapp" });
-    window.gtag("event", "contact_cta_click", eventParams);
-    window.gtag("event", "whatsapp_click", {
-      ...eventParams,
-      event_callback: navigateToWhatsApp,
-      event_timeout: 1200,
-    });
+      // This is a validated enquiry form and WhatsApp handoff attempt, not a confirmed message or sale.
+      window.gtag("event", "contact_form_submit", eventParams);
+      window.gtag("event", "generate_lead", { ...eventParams, method: "whatsapp" });
+      window.gtag("event", "contact_cta_click", eventParams);
+      window.gtag("event", "whatsapp_click", {
+        ...eventParams,
+        event_callback: navigateToWhatsApp,
+        event_timeout: 1200,
+      });
+    }
     // Do not strand the visitor if analytics is blocked or the callback never fires.
     fallbackTimer = window.setTimeout(navigateToWhatsApp, 1500);
     onSuccess?.();
